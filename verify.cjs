@@ -27,7 +27,7 @@ el('demo').onclick();set('weeklyUF',35);run('render()');assert.match(el('improve
 console.log('PASS: numerical reference, renal/UF correction, missing data, four-mode comparison, safety gates, solo support, input validation, timed urine and high-UF improvement.');
 
 // A new patient must be able to plan without any measured K or previous Kt/V.
-el('demo').onclick();for(const m of ['standard','short','long','night'])set('k_'+m,'');run('render()');assert.match(el('recommendation').innerHTML,/初始處方候選/);assert.match(el('recommendation').innerHTML,/模型估算 K/);assert.match(el('recommendation').innerHTML,/不能宣稱實際達標/);assert.match(el('comparison').innerHTML,/假設情境/);
+el('demo').onclick();for(const m of ['standard','short','long','night'])set('k_'+m,'');run('render()');assert.match(el('recommendation').innerHTML,/排程未確認，僅示範情境/);assert.match(el('recommendation').innerHTML,/模型估算 K/);assert.match(el('recommendation').innerHTML,/不能宣稱實際達標/);assert.match(el('comparison').innerHTML,/假設情境/);
 assert.equal(el('measuredBox').style.display,'none');assert.equal(el('planningBox').style.display,'block');
 const equal=run('modeledClearance(300,300,900)');assert.ok(Math.abs(equal-225)<1e-10);
 for(const qb of [100,200,350,500])for(const qd of [100,200,500,800]){const k=run(`modeledClearance(${qb},${qd},800)`);assert.ok(k>0&&k<Math.min(qb,qd));}
@@ -98,3 +98,28 @@ for(const m of Object.values(MAPS)){assert.ok(m.branches.length>=8);for(const b 
 assert.ok(MAPS.tx.branches[0].k.some(n=>n.t.startsWith('短每日：基準 5×2.5')));
 run('renderMap()');assert.match(el('mapBody').innerHTML,/先排除急症/);run("mapKey='tx';renderMap()");assert.match(el('mapBody').innerHTML,/足量目標/);assert.doesNotMatch(el('mapBody').innerHTML,/undefined|NaN/);
 console.log('PASS: mind map structure, sources and case links.');
+
+
+// Peak UF: actual cyclic schedule, unconfirmed scenarios, and manual-volume validation.
+const peakRec=()=>el('recommendation').innerHTML, peakRows=()=>el('comparison').innerHTML;
+function setupPeak(){el('demo').onclick();for(const [id,v] of Object.entries({weight:60,weeklyUF:7.56,maxDays:4,maxDayHours:4,nightAvailable:'no',preference:'standard'}))set(id,v);}
+setupPeak();run('render()');
+assert.match(peakRows(),/排程未確認/);
+assert.doesNotMatch(peakRec()+peakRows()+run('summaryText'),/UFR 符合|尖峰 UFR 符合/);
+for(const i of [0,1,2,4])set('start_'+i,'08:00');
+run('render()');assert.match(peakRec(),/最長開始間隔 72 小時/);assert.match(peakRec(),/<strong>13\.5<\/strong>/);assert.match(peakRows(),/超過個別上限/);assert.match(run('summaryText'),/13\.5.*72 小時/);
+set('start_1','');set('start_2','08:00');set('start_4','08:00');set('start_6','08:00');
+run('render()');assert.match(peakRec(),/最長開始間隔 48 小時/);assert.match(peakRec(),/<strong>9\.0<\/strong>/);
+set('start_0','09:30');run('render()');assert.match(peakRec(),/最長開始間隔 46\.5|最長開始間隔 48/);
+set('start_2','10:30');run('render()');assert.match(peakRec(),/最長開始間隔 49 小時/);
+set('peakUF',1);run('render()');assert.match(peakRec(),/低於.*1\.89/);assert.equal(peakRows(),'');assert.doesNotMatch(run('summaryText'),/尖峰 UFR [0-9]/);
+set('peakUF',1.89);run('render()');assert.match(peakRec(),/手動最大單次 UF/);assert.match(peakRec(),/<strong>7\.9<\/strong>/);
+set('peakUF',8);run('render()');assert.match(peakRec(),/大於每週淨 UF/);
+setupPeak();set('peakUF',2);run('render()');assert.match(peakRec(),/最大單次 UF 對應的每週次數/);
+set('peakSessions',4);run('render()');assert.match(peakRec(),/手動最大單次 UF/);assert.match(peakRows(),/排程未確認/);
+set('peakSessions',3);run('render()');assert.match(peakRec(),/低於.*2\.52/);
+setupPeak();set('start_0','08:00');run('render()');assert.match(peakRec(),/至少填寫 3 天/);
+set('start_1','08:00');set('start_2','08:00');set('start_3','08:00');set('start_4','08:00');run('render()');assert.match(peakRec(),/排程次數超過/);
+setupPeak();set('start_0','23:00');set('start_1','01:00');set('start_2','08:00');set('start_4','08:00');run('render()');assert.match(peakRows(),/下次治療開始前無法完成/);
+el('reset').onclick();assert.equal(el('start_0').value,'');
+console.log('PASS: peak-UF schedule wrap, 72h vs 48h, exact start times, overlap, manual bounds and unconfirmed schedules.');
