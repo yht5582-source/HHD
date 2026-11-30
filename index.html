@@ -3,7 +3,87 @@
 :root{--ink:#163049;--muted:#607386;--blue:#096b83;--line:#dbe5ec;--bg:#f1f6f8;--good:#11674c;--warn:#905700;--bad:#ac3434}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}header{background:#123447;color:white;padding:28px max(20px,calc((100vw - 1320px)/2));}header p{color:#c7dde5;margin:6px 0}h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 14px}h3{font-size:17px;margin:12px 0}a{color:var(--blue)}main{max-width:1320px;margin:auto;padding:24px;display:grid;grid-template-columns:440px 1fr;gap:22px}.card{background:white;padding:22px;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;box-shadow:0 4px 18px #16304906}.step{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:1px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:0 0 12px}label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input,select{width:100%;font:inherit;color:var(--ink);border:1px solid #bacbd6;border-radius:8px;padding:9px;background:white}input:focus,select:focus{outline:2px solid #55b6c5;outline-offset:1px}small,.note{display:block;color:var(--muted);font-size:12px}.note{margin:8px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}button{cursor:pointer;border:1px solid #b7cbd4;background:white;color:var(--ink);border-radius:8px;padding:9px 13px;font:600 13px system-ui}button.primary{background:var(--blue);color:white;border-color:var(--blue)}.banner{border-left:4px solid var(--blue);background:#eef8fa;padding:14px;border-radius:8px;margin:12px 0}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.banner.bad{background:#fff0ef;border-color:var(--bad)}.banner.warn{background:#fff7e8;border-color:var(--warn)}.banner.good{background:#edf8f2;border-color:var(--good)}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#eef3f6;font-size:12px;font-weight:700}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.metric{background:#f3f7f9;padding:12px;border-radius:9px}.metric strong{font-size:23px;display:block}.metric span{font-size:12px;color:var(--muted)}ul{padding-left:20px;margin:8px 0}li{margin:5px 0}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f0f5f7;font-size:12px}tr.selected{background:#edf8f8}.mode{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}details{margin-top:12px}summary{cursor:pointer;font-weight:650}.empty{padding:28px;background:#f5f8fa;border-radius:10px;color:var(--muted)}.status-line{margin-top:7px;font-size:13px}.tag{color:#b8e0e7;font-size:12px}.full{grid-column:1/-1}.toast{position:fixed;bottom:20px;right:20px;background:#123447;color:white;padding:12px 18px;border-radius:10px;display:none}footer{max-width:1320px;margin:auto;padding:0 24px 30px;color:var(--muted);font-size:12px}@media(max-width:950px){main{grid-template-columns:1fr}header{padding:22px}main{padding:16px}}@media(max-width:500px){.grid,.metrics{grid-template-columns:1fr}.card{padding:17px}h1{font-size:22px}}@media print{header{background:white;color:black;padding:0}header p{color:black}.inputs,.actions,footer,.toast{display:none}main{display:block;padding:0}.card{break-inside:avoid;box-shadow:none;border-radius:0}.table-wrap{overflow:visible}body{background:white;font-size:11px}details{display:none}}
 [hidden]{display:none!important}.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:0 max(20px,calc((100vw - 1320px)/2));display:flex;gap:4px;overflow-x:auto}.tab{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:13px 16px;font-size:14px;white-space:nowrap;color:var(--muted)}.tab.active{color:var(--blue);border-bottom-color:var(--blue)}.view{max-width:1320px;margin:auto;padding:24px}.case-layout{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}.case-list{display:grid;gap:8px;position:sticky;top:64px}.case-pick{display:block;text-align:left;width:100%;padding:12px 14px;border-radius:10px}.case-pick strong{display:block;margin:6px 0 2px;font-size:14px}.case-pick small{font-weight:400}.case-pick.active{border-color:var(--blue);background:#eef8fa;box-shadow:inset 3px 0 0 var(--blue)}.facts th{width:150px;background:none;color:var(--muted);font-weight:650;font-size:13px}.src-intl{background:#eef4fb;border-color:#2f6fb0}.src-tw{background:#edf8f2;border-color:var(--good)}.badge-intl{background:#e2edf8;color:#245b92}.badge-tw{background:#dff3e8;color:var(--good)}.badge-model{background:#efe9f8;color:#5b4190}.quiz-wrap{max-width:860px;margin:auto}.quiz-bar{position:sticky;top:56px;z-index:4;padding:12px 16px}.quiz-bar .banner{margin:8px 0 0;padding:10px 14px}.quiz-card .banner{color:var(--ink)}.quiz-card .banner strong{font-size:15px}.quiz-card .banner.good strong{color:var(--good)}.quiz-card .banner.bad strong{color:var(--bad)}.score-main strong{font-size:22px;color:var(--blue)}.score-levels{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}.quiz-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.quiz-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.quiz-q{font-size:16px;font-weight:650;margin:10px 0 12px}.options{display:grid;gap:8px}.option{text-align:left;font-weight:500;font-size:14px;line-height:1.5;padding:11px 13px}.option:not(:disabled):hover{border-color:var(--blue);background:#f3fafb}.option:disabled{cursor:default;color:var(--ink)}.option.right{border-color:var(--good);background:#edf8f2;font-weight:650}.option.wrong{border-color:var(--bad);background:#fff0ef}.option.dim{opacity:.6}button:disabled{cursor:default;opacity:.55}.option:disabled{opacity:1}.option.dim:disabled{opacity:.6}button:focus-visible,summary:focus-visible{outline:2px solid #55b6c5;outline-offset:2px}[tabindex="-1"]:focus{outline:none}@media(max-width:950px){.case-layout{grid-template-columns:1fr}.case-list{position:static;grid-template-columns:1fr 1fr}.view{padding:16px}.tabs{padding:0 12px}}@media(max-width:500px){.case-list{grid-template-columns:1fr}.facts th{width:96px}.quiz-bar{position:static}}@media print{.tabs,.case-list,.quiz-filters{display:none}.view{padding:0}}
 .map-switch{margin-top:0}.mm-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted);margin-bottom:14px}.mm-legend .pill{margin-left:6px}.mm-case-sample{margin-left:6px;color:var(--blue);font-weight:650;text-decoration:underline}.mm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);gap:0 44px;align-items:center}.mm-lines{position:absolute;inset:0;pointer-events:none}.mm-center{position:relative;grid-column:2;grid-row:1;background:#123447;color:#fff;border-radius:14px;padding:16px 10px;text-align:center}.mm-center strong{display:block;font-size:20px}.mm-center span{font-size:12px;color:#c7dde5}.mm-side{position:relative;display:grid;gap:14px;grid-row:1}.mm-side.right{grid-column:3}.mm-side.left{grid-column:1}.mm-branch{display:grid;grid-template-columns:118px minmax(0,1fr);gap:34px;align-items:center}.mm-side.left .mm-branch{grid-template-columns:minmax(0,1fr) 118px}.mm-side.left .mm-node{grid-column:2;grid-row:1}.mm-side.left .mm-leaves{grid-column:1;grid-row:1}.mm-node{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid var(--c);color:var(--c);border-radius:12px;padding:9px 6px;font-size:14px;font-weight:750;line-height:1.3}.mm-num{font-size:11px;opacity:.8}.mm-count{font-size:11px;font-weight:600;color:var(--muted)}.mm-leaves{list-style:none;margin:0;padding:0;display:grid;gap:5px}.mm-leaf{margin:0;background:#f6f9fb;border-left:3px solid var(--c);border-radius:6px;padding:5px 9px;font-size:12.5px;line-height:1.45}.mm-side.left .mm-leaf{border-left:0;border-right:3px solid var(--c)}.mm-src{font-size:10.5px;padding:1px 6px;vertical-align:1px}.mm-case{background:none;border:0;padding:0 2px;color:var(--blue);font-size:11.5px;font-weight:650;text-decoration:underline;white-space:nowrap}@media(max-width:1080px){.mm{display:flex;flex-direction:column;align-items:stretch}.mm-lines{display:none}.mm-center{order:-1;margin:0 0 14px}.mm-side{gap:12px}.mm-side.right{margin-bottom:12px}.mm-branch,.mm-side.left .mm-branch{grid-template-columns:1fr;gap:6px}.mm-side.left .mm-node,.mm-side.left .mm-leaves{grid-column:1;grid-row:auto}.mm-node{flex-direction:row;justify-content:space-between;width:100%;padding:10px 12px;text-align:left}.mm-node .mm-num{order:-1}.mm-leaves{padding-left:10px}.mm-side.left .mm-leaf{border-right:0;border-left:3px solid var(--c)}}@media print{.map-switch,.mm-case{display:none}}
-</style></head><body><header><div class="tag">中國醫藥大學北港院區 · 腎臟科　｜　v2.5.1 · 2026-11-29</div><h1>居家血液透析：適合度與個人化處方</h1><p>先評估安全與生活條件，再比較模式、預估 StdKt/V，提出可執行的改善方案；另有心智圖、6 個示範病例與 20 題測驗。</p><div class="actions" id="toolActions"><button id="demo">載入示範個案</button><button id="reset">清空資料</button><button id="copy">複製評估摘要</button><button id="print">列印／另存 PDF</button></div></header><nav class="tabs" aria-label="頁面"><button type="button" id="tab-tool" class="tab">決策工具</button><button type="button" id="tab-map" class="tab">心智圖</button><button type="button" id="tab-cases" class="tab">示範病例 6</button><button type="button" id="tab-quiz" class="tab">考題 20</button></nav><main id="view-tool"><section class="inputs"><div id="caseBanner" class="banner" hidden></div>
+</style><style>
+/* print-hierarchy:start */
+@media print {
+  :root {
+    --paper-ink: #17232e;
+    --paper-muted: #3a4755;
+    --paper-rule: #718190;
+    --paper-accent: #1c4861;
+    --paper-warning: #742c24;
+    --paper-fill: #eff4f7;
+  }
+  :where(main, article, section, .card, .panel, .printreport) :is(h2, h3):not(:where(.mm *, .mind *, .mindmap *, .map-node *, .quiz-card *, .q-card *)),
+  :is(.section-title, .sectiontitle, .report-section-title, .paper-section-title) {
+    color: var(--paper-ink);
+    line-height: 1.3;
+    break-after: avoid;
+    page-break-after: avoid;
+    border-bottom: 1pt solid var(--paper-rule);
+    padding-block-end: 0.24em;
+  }
+  :is(h1, h4, summary, caption) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading, .paper-title) {
+    color: var(--paper-ink);
+    border-top: 3pt solid var(--paper-accent);
+    border-bottom: 0.75pt solid var(--paper-rule);
+    padding-block: 0.45em;
+    margin-block-end: 0.65em;
+    break-inside: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading) h1 {
+    color: var(--paper-ink);
+    line-height: 1.21;
+    margin: 0 0 0.28em;
+  }
+  :is(.print-header, .print-head, .print-heading) p { margin: 0; color: var(--paper-muted); }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) {
+    border: 0.75pt solid var(--paper-rule);
+    border-block-start: 2pt solid var(--paper-accent);
+    background: var(--paper-fill);
+    color: var(--paper-ink);
+  }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) :is(b, strong, .value, .score-num, .kpi-value) {
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.verdict, .result-head, .result-header, .result-top, .mi-verdict, .paper-decision) {
+    color: var(--paper-ink);
+    border-inline-start: 3pt solid var(--paper-accent);
+    padding-inline-start: 0.65em;
+    break-after: avoid;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert, .alert-box, .alert-danger, .alert-warning, .paper-warning) {
+    border-inline-start: 3pt solid var(--paper-warning);
+    padding-inline-start: 0.65em;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert-danger, .paper-warning) :is(h2,h3,h4,strong,b) {
+    color: var(--paper-warning);
+  }
+  :is(.paper-title,.paper-section-title,.paper-decision,.paper-key,.paper-warning,.paper-meta,.paper-line) { display: block; }
+  .paper-title { font-size: 17pt; font-weight: 750; }
+  .paper-section-title { font-weight: 750; margin-block: 0.38em 0.12em; }
+  :is(.paper-key,.paper-warning,.paper-decision) { padding-block: 0.18em; margin-block: 0.2em; }
+  .paper-decision { font-weight: 750; }
+  .paper-meta { color: var(--paper-muted); }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(thead, tfoot) { break-inside: avoid; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead { display: table-header-group; }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(th,td) { vertical-align: top; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead th {
+    color: var(--paper-ink);
+    border-block-end: 1pt solid var(--paper-rule);
+    font-weight: 750;
+  }
+  :is(main, article, section, .printreport) :is(p,li,pre) { orphans: 2; widows: 2; }
+
+}
+/* print-hierarchy:end */
+</style>
+</head><body><header><div class="tag">中國醫藥大學北港院區 · 腎臟科　｜　v2.5.1 · 2026-11-29</div><h1>居家血液透析：適合度與個人化處方</h1><p>先評估安全與生活條件，再比較模式、預估 StdKt/V，提出可執行的改善方案；另有心智圖、6 個示範病例與 20 題測驗。</p><div class="actions" id="toolActions"><button id="demo">載入示範個案</button><button id="reset">清空資料</button><button id="copy">複製評估摘要</button><button id="print">列印／另存 PDF</button></div></header><nav class="tabs" aria-label="頁面"><button type="button" id="tab-tool" class="tab">決策工具</button><button type="button" id="tab-map" class="tab">心智圖</button><button type="button" id="tab-cases" class="tab">示範病例 6</button><button type="button" id="tab-quiz" class="tab">考題 20</button></nav><main id="view-tool"><section class="inputs"><div id="caseBanner" class="banner" hidden></div>
 <form id="form" novalidate><div class="card"><div class="step">開始之前</div><h2>目前在哪個階段？</h2><div id="stagefields"></div><div id="stageHelp" class="banner"></div></div>
 <div class="card"><div class="step">01 · 生理條件</div><h2>體位、體液與臨床狀況</h2><div class="grid" id="physical"></div><div class="note">尚未透析時，每週淨 UF 填「預估需要移除的體液量」，由攝入量、尿量、其他排出與體重趨勢評估，不要求既有透析紀錄。Cr／eGFR 不用來直接推定透析足量或居家適合度；是否開始透析須另依症狀與臨床狀況評估。</div></div>
 <div class="card"><div class="step">02 · 居家可行性</div><h2>能力、支持與環境</h2><div id="social"></div><div class="note">未確認的項目保持「待評估」。年齡、導管或沒有家屬本身不直接排除居家透析；需確認實際支援與院方計畫。以上是臨床與居家條件；健保收案另依下方條件判定。</div><h3>台灣健保試辦計畫收案條件</h3><div class="grid" id="nhifields"></div><p class="note">依全民健康保險居家血液透析試辦計畫（115.2.26 修訂）柒、收案對象。與上方適合度分開判定：符合臨床條件不代表符合健保收案，反之亦然。</p></div>
